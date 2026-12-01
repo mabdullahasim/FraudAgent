@@ -7,7 +7,7 @@ model = joblib.load(ROOT / "models" / "rf_portable.joblib")
 columns = joblib.load(ROOT / "models" / "rf_portable_columns.joblib")
 stats = joblib.load(ROOT / "models" / "card_stats.joblib")
 
-history = pd.read_csv(ROOT / "data" / "fraudTrain.csv")
+history = pd.read_csv(ROOT / "data" / "fraudTest.csv")
 history["trans_date_trans_time"] = pd.to_datetime(history["trans_date_trans_time"])
 history["hour"] = history["trans_date_trans_time"].dt.hour
 
@@ -64,7 +64,7 @@ def get_transaction_facts(txn):
 
     facts = {
         "amount": round(amt, 2),
-        "hour": hour,
+        "time": t.strftime("%H:%M"),
         "is_night": hour in night_hours,
         "category": txn["category"],
         "past_charge_count": len(past),
