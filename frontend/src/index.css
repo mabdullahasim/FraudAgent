@@ -20,7 +20,6 @@
   line-height: 1.5;
   color: var(--ink);
   background: var(--paper);
-  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 

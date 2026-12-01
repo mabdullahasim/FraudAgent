@@ -413,3 +413,6 @@
   border-color: var(--ink);
   color: var(--surface);
 }
+.meter__value {
+  font-variant-numeric: tabular-nums;
+}
