@@ -1,4 +1,6 @@
 # Fraud Detection Agent
+Built by Muhammad Abdullah Asim · [LinkedIn](http://www.linkedin.com/in/muhammad-abdullah-asim-0417972a9) · [Website](http://muhammadasim.dev)
+
 
 A credit card fraud detection system that pairs a machine learning model with an AI review agent. The model scores every transaction. For each flagged charge, a Claude agent looks into the card's history with its own tools, then decides to approve, review, or alert and explains why using specific numbers. Reviewers confirm or reject each decision in a web app, and their answers are saved as labels for retraining.
 
@@ -40,7 +42,7 @@ What mattered most:
 - **Making it portable.** Real transaction feeds rarely include age, city size, or location, so I replaced those with card-relative features: amount compared with the card's own average, and the card's share of night charges. F1 moved only from 0.82 to 0.81, and the model now runs on any feed with the four basic fields.
 - **Choosing the simpler model.** XGBoost matched Random Forest after cutoff tuning, but it didn't beat it, and its result was less stable between validation and test. I kept Random Forest.
 
-The full comparison, including every tuning round, is in [`notebooks/01_model_training.ipynb`](notebooks/01_model_training.ipynb).
+The full write-up, with every tuning round, is in [`docs/report.md`](docs/report.md). The training code is in [`notebooks/01_model_training.ipynb`](notebooks/01_model_training.ipynb).
 
 ## Agent tools
 
@@ -53,10 +55,9 @@ The full comparison, including every tuning round, is in [`notebooks/01_model_tr
 
 Every tool only looks at charges made before the transaction under review, so the agent never sees future data.
 
-## Tech stack
-
+## Tech stack 
 - **Model:** Python, pandas, scikit-learn, XGBoost (for comparison)
-- **Agent:** Anthropic API with tool calling
+- **Agent:** Anthropic API (Claude Opus) with tool calling
 - **Backend:** FastAPI, Pydantic, SQLite
 - **Frontend:** React, TypeScript, Vite
 
