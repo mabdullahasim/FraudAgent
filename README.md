@@ -120,11 +120,8 @@ FraudAgent/
 - **Simulated data.** Sparkov is generated data. Real fraud is messier, so scores on real transactions will likely be lower.
 - **Fixed card statistics.** Each card's average spend comes from the training period. A live system should update it after every charge.
 - **Random validation split.** The validation set was a random sample, so validation scores ran slightly high. The test scores above come from date-separated data and are the reliable ones.
-- **No measured agent accuracy yet.** The agent's decisions haven't been scored against labels at scale.
 
 ## Next steps
-
-- Measure the agent's agreement with true labels on a labeled sample
 - Retrain on reviewer labels collected through the feedback endpoint
 - Tune the Random Forest's probability cutoff
 - Add velocity features, such as charges per card in the past hour
