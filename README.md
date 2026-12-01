@@ -55,6 +55,10 @@ The full write-up, with every tuning round, is in [`docs/report.md`](docs/report
 
 Every tool only looks at charges made before the transaction under review, so the agent never sees future data.
 
+## Agent evaluation
+
+On a 20-transaction labeled sample (10 fraud, 10 legitimate), the agent approved all 10 legitimate charges and escalated 8 of 10 fraud cases to review or alert. It missed 2. To rerun it, use [`eval_agent.py`](eval_agent.py). A larger sample is needed for a reliable rate.
+
 ## Tech stack 
 - **Model:** Python, pandas, scikit-learn, XGBoost (for comparison)
 - **Agent:** Anthropic API (Claude Opus) with tool calling
@@ -68,7 +72,7 @@ FraudAgent/
 ├── backend/          FastAPI app, Pydantic schemas, SQLite storage
 ├── src/              Agent tools (tools.py) and the agent loop (agent.py)
 ├── models/           Trained model, column order, and card statistics
-├── notebooks/        Data exploration, model training, and tool testing
+├── notebooks/        Data exploration and model training
 ├── frontend/         React and TypeScript review queue
 └── data/             Kaggle CSVs (not committed)
 ```
