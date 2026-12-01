@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 client = anthropic.Anthropic()
 
-MODEL = "claude-haiku-5-5"
+MODEL = "claude-opus-5-5"
 MAX_ROUNDS = 10
 
 SYSTEM_PROMPT = """You are a fraud analyst. You review one flagged card transaction and decide whether it fits the card's normal habits.
@@ -22,7 +22,7 @@ Compare the flagged charge against the card's baseline:
 1. Amount: compare to the card's average and largest past charge.
 2. Merchant: a merchant the card has never used, or a category the card rarely or never uses.
 3. Timing: a charge at night on a card that rarely spends at night.
-4. Velocity: hours since the card's last charge, and the number of charges in the past 24 hours.
+4. Velocity: time since the card's last charge, and the number of charges in the past 24 hours.
 5. Duplicates: the same amount charged to the card within 24 hours.
 
 MODEL SCORE
@@ -45,7 +45,7 @@ OUTPUT
 Return JSON only. No text before or after. No code fences. Use exactly these three keys:
 {"action": "approve|review|alert", "risk": "low|medium|high", "reason": "..."}
 
-The reason is two or three sentences. Cite specific numbers from the tools, such as the amount against the card's average, the card's night share, or the hours since the last charge. Name the signals that drove the decision.
+The reason is at most three sentences and under 60 words. Cite specific numbers from the tools, such as the amount against the card's average, the card's night share, or the time since the last charge. Name the signals that drove the decision. Write categories in plain words, such as online shopping, never with underscores. Write short gaps in minutes, not fractions of an hour.
 
 Example:
 {"action": "alert", "risk": "high", "reason": "The $940 charge is 21 times the card's $45 average and exceeds its largest past charge of $310. It came at 23:00 on a card with 4% night activity, in a category the card has never used."}
