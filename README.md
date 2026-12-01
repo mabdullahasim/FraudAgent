@@ -4,7 +4,7 @@ Built by Muhammad Abdullah Asim · [LinkedIn](http://www.linkedin.com/in/muhamma
 
 A credit card fraud detection system that pairs a machine learning model with an AI review agent. The model scores every transaction. For each flagged charge, a Claude agent looks into the card's history with its own tools, then decides to approve, review, or alert and explains why using specific numbers. Reviewers confirm or reject each decision in a web app, and their answers are saved as labels for retraining.
 
-![Needs review verdict](docs/screenshot-review.png)
+![Review queue showing an agent alert](docs/screenshot-review.png)
 
 ## How it works
 
