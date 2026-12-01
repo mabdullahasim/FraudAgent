@@ -1,6 +1,5 @@
 pandas
 numpy
-scikit-learn
 xgboost
 joblib
 matplotlib
@@ -9,3 +8,4 @@ python-dotenv
 ipykernel
 fastapi
 uvicorn
+scikit-learn==1.6.1
